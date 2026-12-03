@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.db import models
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.urls import reverse
 
 
@@ -21,6 +21,11 @@ class ClientQuerySet(models.QuerySet):
             | Q(email__icontains=term)
             | Q(company__name__icontains=term)
         )
+
+    def count_by_status(self):
+        """Devuelve (etiqueta, total) para cada estado, incluidos los que tienen 0 clientes."""
+        totals = dict(self.order_by().values_list("status").annotate(total=Count("id")))
+        return [(label, totals.get(value, 0)) for value, label in Client.Status.choices]
 
 
 class Client(models.Model):

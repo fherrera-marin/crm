@@ -1,7 +1,103 @@
 {% extends "layout.html" %}
+{% load static %}
 
 {% block head_title %}Inicio{% endblock head_title %}
 
 {% block page_content %}
-  <h1 class="h3">Hola, {{ user.first_name|default:user.username }}</h1>
+  <h1 class="h3 mb-4">Hola, {{ user.first_name|default:user.username }}</h1>
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mb-4">
+    <div class="col">
+      <div class="card h-100 stat-card">
+        <div class="card-body">
+          <h2 class="stat-card__label">Clientes</h2>
+          <p class="stat-card__value">{{ total_clients }}</p>
+          <a href="{% url 'clients:list' %}" class="stretched-link small">Ver clientes</a>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100 stat-card">
+        <div class="card-body">
+          <h2 class="stat-card__label">Por estado</h2>
+          <ul class="list-unstyled mb-0 small">
+            {% for label, total in clients_by_status %}
+              <li class="d-flex justify-content-between"><span>{{ label }}</span><strong>{{ total }}</strong></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100 stat-card">
+        <div class="card-body">
+          <h2 class="stat-card__label">Interacciones este mes</h2>
+          <p class="stat-card__value">{{ interactions_this_month }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100 stat-card{% if overdue_follow_ups %} stat-card--warning{% endif %}">
+        <div class="card-body">
+          <h2 class="stat-card__label">Seguimientos vencidos</h2>
+          <p class="stat-card__value">{{ overdue_follow_ups }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <section class="col-lg-5" aria-labelledby="status-chart-title">
+      <div class="card h-100">
+        <div class="card-body">
+          <h2 class="h5" id="status-chart-title">Clientes por estado</h2>
+          <canvas id="status-chart" aria-label="Gráfica de clientes por estado" role="img"></canvas>
+        </div>
+      </div>
+    </section>
+    <section class="col-lg-7" aria-labelledby="month-chart-title">
+      <div class="card h-100">
+        <div class="card-body">
+          <h2 class="h5" id="month-chart-title">Interacciones de los últimos 6 meses</h2>
+          <canvas id="month-chart" aria-label="Gráfica de interacciones por mes" role="img"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  {% if user.is_manager %}
+    <section aria-labelledby="team-title">
+      <h2 class="h5" id="team-title">Clientes por comercial</h2>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Comercial</th>
+              <th scope="col" class="text-end">Clientes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for person in salespeople %}
+              <tr>
+                <td><a href="{% url 'clients:list' %}?assigned_to={{ person.pk }}">{{ person.get_full_name|default:person.username }}</a></td>
+                <td class="text-end">{{ person.num_clients }}</td>
+              </tr>
+            {% endfor %}
+            <tr>
+              <td class="text-muted">Sin asignar</td>
+              <td class="text-end">{{ unassigned_clients }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endif %}
+
+  {{ status_chart|json_script:"status-data" }}
+  {{ month_chart|json_script:"month-data" }}
 {% endblock page_content %}
+
+{% block extra_js %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+  <script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock extra_js %}
