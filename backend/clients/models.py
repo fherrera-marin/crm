@@ -2,6 +2,7 @@ from django.conf import settings
 from django.db import models
 from django.db.models import Count, Q
 from django.urls import reverse
+from django.utils import timezone
 
 
 class ClientQuerySet(models.QuerySet):
@@ -61,6 +62,8 @@ class Client(models.Model):
     created_at = models.DateTimeField("Creado", auto_now_add=True)
     updated_at = models.DateTimeField("Actualizado", auto_now=True)
 
+    EXPORT_HEADERS = ["Nombre", "Apellidos", "Email", "Teléfono", "Cargo", "Empresa", "Estado", "Comercial", "Alta"]
+
     objects = ClientQuerySet.as_manager()
 
     class Meta:
@@ -77,3 +80,16 @@ class Client(models.Model):
 
     def get_absolute_url(self):
         return reverse("clients:detail", kwargs={"pk": self.pk})
+
+    def export_row(self):
+        return [
+            self.first_name,
+            self.last_name,
+            self.email,
+            self.phone,
+            self.position,
+            str(self.company or ""),
+            self.get_status_display(),
+            str(self.assigned_to or ""),
+            timezone.localtime(self.created_at).strftime("%d/%m/%Y"),
+        ]

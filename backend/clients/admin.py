@@ -16,17 +16,9 @@ def export_to_csv(modeladmin, request, queryset):
     response["Content-Disposition"] = f'attachment; filename="{filename}"'
     response.write("﻿")
     writer = csv.writer(response)
-    writer.writerow(["Nombre", "Apellidos", "Email", "Teléfono", "Empresa", "Estado", "Comercial"])
+    writer.writerow(Client.EXPORT_HEADERS)
     for client in queryset.select_related("company", "assigned_to"):
-        writer.writerow([
-            client.first_name,
-            client.last_name,
-            client.email,
-            client.phone,
-            client.company or "",
-            client.get_status_display(),
-            client.assigned_to or "",
-        ])
+        writer.writerow(client.export_row())
     return response
 
 

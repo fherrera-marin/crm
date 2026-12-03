@@ -7,9 +7,17 @@
     <h1 class="h3 mb-0">
       {% if query %}Resultados para «{{ query }}» ({{ paginator.count }}){% else %}Clientes ({{ paginator.count }}){% endif %}
     </h1>
-    <a href="{% url 'clients:create' %}" class="btn btn-primary">
-      <i class="bi bi-plus-lg" aria-hidden="true"></i> Nuevo cliente
-    </a>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{% url 'clients:export_csv' %}{% querystring page=None %}" class="btn btn-outline-secondary">
+        <i class="bi bi-filetype-csv" aria-hidden="true"></i> Exportar CSV
+      </a>
+      <a href="{% url 'clients:export_excel' %}{% querystring page=None %}" class="btn btn-outline-secondary">
+        <i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Exportar Excel
+      </a>
+      <a href="{% url 'clients:create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg" aria-hidden="true"></i> Nuevo cliente
+      </a>
+    </div>
   </div>
 
   <form method="get" class="row g-2 align-items-end mb-3">

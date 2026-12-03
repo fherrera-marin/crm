@@ -1,8 +1,14 @@
+import csv
+
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.http import HttpResponse
 from django.urls import reverse_lazy
+from django.utils import timezone
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+from openpyxl import Workbook
+from openpyxl.styles import Font
 
 from accounts.mixins import ManagerRequiredMixin
 from companies.models import Company
@@ -45,6 +51,40 @@ class ClientListView(LoginRequiredMixin, ListView):
         if self.request.user.is_manager:
             context["salespeople"] = get_user_model().objects.filter(is_active=True)
         return context
+
+
+class ClientExportCSVView(ClientListView):
+    def get(self, request, *args, **kwargs):
+        filename = f"clientes_{timezone.localdate():%Y-%m-%d}.csv"
+        response = HttpResponse(content_type="text/csv")
+        response["Content-Disposition"] = f'attachment; filename="{filename}"'
+        # El BOM hace que Excel abra el archivo como UTF-8 y muestre bien las tildes.
+        response.write("\ufeff")
+        writer = csv.writer(response)
+        writer.writerow(Client.EXPORT_HEADERS)
+        for client in self.get_queryset():
+            writer.writerow(client.export_row())
+        return response
+
+
+class ClientExportExcelView(ClientListView):
+    def get(self, request, *args, **kwargs):
+        workbook = Workbook()
+        sheet = workbook.active
+        sheet.title = "Clientes"
+        sheet.append(Client.EXPORT_HEADERS)
+        for cell in sheet[1]:
+            cell.font = Font(bold=True)
+        for client in self.get_queryset():
+            sheet.append(client.export_row())
+        for column, width in zip("ABCDEFGHI", [15, 20, 30, 15, 20, 25, 12, 20, 12]):
+            sheet.column_dimensions[column].width = width
+
+        filename = f"clientes_{timezone.localdate():%Y-%m-%d}.xlsx"
+        response = HttpResponse(content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+        response["Content-Disposition"] = f'attachment; filename="{filename}"'
+        workbook.save(response)
+        return response
 
 
 class ClientDetailView(LoginRequiredMixin, DetailView):
