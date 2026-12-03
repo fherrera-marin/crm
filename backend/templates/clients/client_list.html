@@ -1,8 +1,8 @@
 {% extends "layout.html" %}
 
-{% block title %}Clientes{% endblock %}
+{% block head_title %}Clientes{% endblock head_title %}
 
-{% block content %}
+{% block page_content %}
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <h1 class="h3 mb-0">Clientes ({{ paginator.count }})</h1>
     <a href="{% url 'clients:create' %}" class="btn btn-primary">
@@ -46,7 +46,7 @@
     </div>
   </form>
 
-  {% if client_list %}
+  {% if clients %}
     <div class="table-responsive">
       <table class="table table-hover align-middle">
         <thead>
@@ -60,8 +60,8 @@
           </tr>
         </thead>
         <tbody>
-          {% for client in client_list %}
-            {% include "clients/_client_row.html" %}
+          {% for client in clients %}
+            {% include "clients/_client_row.html" with client=client %}
           {% endfor %}
         </tbody>
       </table>
@@ -70,4 +70,4 @@
   {% else %}
     <p class="text-muted">No hay clientes que mostrar.</p>
   {% endif %}
-{% endblock %}
+{% endblock page_content %}

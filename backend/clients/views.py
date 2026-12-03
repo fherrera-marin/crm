@@ -1,6 +1,6 @@
+from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.messages.views import SuccessMessageMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
@@ -12,7 +12,8 @@ from .models import Client
 
 
 class ClientListView(LoginRequiredMixin, ListView):
-    model = Client
+    template_name = "clients/client_list.html"
+    context_object_name = "clients"
     paginate_by = 20
 
     def get_queryset(self):
@@ -43,14 +44,17 @@ class ClientListView(LoginRequiredMixin, ListView):
 
 
 class ClientDetailView(LoginRequiredMixin, DetailView):
+    template_name = "clients/client_detail.html"
+    context_object_name = "client"
+
     def get_queryset(self):
         return Client.objects.visible_for(self.request.user).select_related("company", "assigned_to")
 
 
-class ClientFormMixin(SuccessMessageMixin):
+class ClientFormMixin:
     model = Client
     form_class = ClientForm
-    success_message = "Cliente guardado correctamente."
+    template_name = "clients/client_form.html"
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
@@ -60,6 +64,7 @@ class ClientFormMixin(SuccessMessageMixin):
     def form_valid(self, form):
         if not self.request.user.is_manager:
             form.instance.assigned_to = self.request.user
+        messages.success(self.request, "Cliente guardado correctamente.")
         return super().form_valid(form)
 
 
@@ -68,11 +73,18 @@ class ClientCreateView(LoginRequiredMixin, ClientFormMixin, CreateView):
 
 
 class ClientUpdateView(LoginRequiredMixin, ClientFormMixin, UpdateView):
+    context_object_name = "client"
+
     def get_queryset(self):
         return Client.objects.visible_for(self.request.user)
 
 
-class ClientDeleteView(LoginRequiredMixin, ManagerRequiredMixin, SuccessMessageMixin, DeleteView):
+class ClientDeleteView(ManagerRequiredMixin, DeleteView):
     model = Client
+    template_name = "clients/client_confirm_delete.html"
+    context_object_name = "client"
     success_url = reverse_lazy("clients:list")
-    success_message = "Cliente eliminado correctamente."
+
+    def form_valid(self, form):
+        messages.success(self.request, "Cliente eliminado correctamente.")
+        return super().form_valid(form)

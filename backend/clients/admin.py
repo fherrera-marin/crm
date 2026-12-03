@@ -9,6 +9,27 @@ from interactions.models import Interaction
 from .models import Client
 
 
+@admin.action(description="Exportar seleccionados a CSV")
+def export_to_csv(modeladmin, request, queryset):
+    filename = f"clientes_{timezone.localdate():%Y-%m-%d}.csv"
+    response = HttpResponse(content_type="text/csv")
+    response["Content-Disposition"] = f'attachment; filename="{filename}"'
+    response.write("﻿")
+    writer = csv.writer(response)
+    writer.writerow(["Nombre", "Apellidos", "Email", "Teléfono", "Empresa", "Estado", "Comercial"])
+    for client in queryset.select_related("company", "assigned_to"):
+        writer.writerow([
+            client.first_name,
+            client.last_name,
+            client.email,
+            client.phone,
+            client.company or "",
+            client.get_status_display(),
+            client.assigned_to or "",
+        ])
+    return response
+
+
 class InteractionInline(admin.TabularInline):
     model = Interaction
     extra = 0
@@ -22,28 +43,8 @@ class ClientAdmin(admin.ModelAdmin):
     search_fields = ["first_name", "last_name", "email", "company__name"]
     list_select_related = ["company", "assigned_to"]
     inlines = [InteractionInline]
-    actions = ["export_csv"]
+    actions = [export_to_csv]
 
-    @admin.display(description="nombre", ordering="last_name")
+    @admin.display(description="Nombre", ordering="last_name")
     def full_name(self, obj):
         return obj.full_name
-
-    @admin.action(description="Exportar seleccionados a CSV")
-    def export_csv(self, request, queryset):
-        filename = f"clientes_{timezone.localdate():%Y-%m-%d}.csv"
-        response = HttpResponse(content_type="text/csv")
-        response["Content-Disposition"] = f'attachment; filename="{filename}"'
-        response.write("﻿")
-        writer = csv.writer(response)
-        writer.writerow(["Nombre", "Apellidos", "Email", "Teléfono", "Empresa", "Estado", "Comercial"])
-        for client in queryset.select_related("company", "assigned_to"):
-            writer.writerow([
-                client.first_name,
-                client.last_name,
-                client.email,
-                client.phone,
-                client.company or "",
-                client.get_status_display(),
-                client.assigned_to or "",
-            ])
-        return response

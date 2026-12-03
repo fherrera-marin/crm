@@ -30,37 +30,37 @@ class Client(models.Model):
         INACTIVE = "INACTIVE", "Inactivo"
         LOST = "LOST", "Perdido"
 
-    first_name = models.CharField("nombre", max_length=100)
-    last_name = models.CharField("apellidos", max_length=150)
-    email = models.EmailField("email", unique=True)
-    phone = models.CharField("teléfono", max_length=20, blank=True)
-    position = models.CharField("cargo", max_length=100, blank=True)
+    first_name = models.CharField("Nombre", max_length=100)
+    last_name = models.CharField("Apellidos", max_length=150)
+    email = models.EmailField("Email", unique=True)
+    phone = models.CharField("Teléfono", max_length=20, blank=True)
+    position = models.CharField("Cargo", max_length=100, blank=True)
     company = models.ForeignKey(
         "companies.Company",
-        verbose_name="empresa",
+        verbose_name="Empresa",
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
         related_name="clients",
     )
-    status = models.CharField("estado", max_length=10, choices=Status.choices, default=Status.LEAD)
+    status = models.CharField("Estado", max_length=10, choices=Status.choices, default=Status.LEAD)
     assigned_to = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        verbose_name="comercial",
+        verbose_name="Comercial",
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
         related_name="clients",
     )
-    notes = models.TextField("notas", blank=True)
-    created_at = models.DateTimeField("creado", auto_now_add=True)
-    updated_at = models.DateTimeField("actualizado", auto_now=True)
+    notes = models.TextField("Notas", blank=True)
+    created_at = models.DateTimeField("Creado", auto_now_add=True)
+    updated_at = models.DateTimeField("Actualizado", auto_now=True)
 
     objects = ClientQuerySet.as_manager()
 
     class Meta:
-        verbose_name = "cliente"
-        verbose_name_plural = "clientes"
+        verbose_name = "Cliente"
+        verbose_name_plural = "Clientes"
         ordering = ["last_name", "first_name"]
 
     def __str__(self):

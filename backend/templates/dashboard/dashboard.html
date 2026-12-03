@@ -1,7 +1,7 @@
 {% extends "layout.html" %}
 
-{% block title %}Inicio{% endblock %}
+{% block head_title %}Inicio{% endblock head_title %}
 
-{% block content %}
+{% block page_content %}
   <h1 class="h3">Hola, {{ user.first_name|default:user.username }}</h1>
-{% endblock %}
+{% endblock page_content %}

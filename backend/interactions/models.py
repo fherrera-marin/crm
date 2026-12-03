@@ -12,28 +12,28 @@ class Interaction(models.Model):
 
     client = models.ForeignKey(
         "clients.Client",
-        verbose_name="cliente",
+        verbose_name="Cliente",
         on_delete=models.CASCADE,
         related_name="interactions",
     )
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        verbose_name="comercial",
+        verbose_name="Comercial",
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
         related_name="interactions",
     )
-    kind = models.CharField("tipo", max_length=10, choices=Kind.choices, default=Kind.CALL)
-    date = models.DateTimeField("fecha", default=timezone.now)
-    subject = models.CharField("asunto", max_length=200)
-    notes = models.TextField("notas", blank=True)
-    next_action_date = models.DateField("próximo seguimiento", null=True, blank=True)
-    created_at = models.DateTimeField("creada", auto_now_add=True)
+    kind = models.CharField("Tipo", max_length=10, choices=Kind.choices, default=Kind.CALL)
+    date = models.DateTimeField("Fecha", default=timezone.now)
+    subject = models.CharField("Asunto", max_length=200)
+    notes = models.TextField("Notas", blank=True)
+    next_action_date = models.DateField("Próximo seguimiento", null=True, blank=True)
+    created_at = models.DateTimeField("Creada", auto_now_add=True)
 
     class Meta:
-        verbose_name = "interacción"
-        verbose_name_plural = "interacciones"
+        verbose_name = "Interacción"
+        verbose_name_plural = "Interacciones"
         ordering = ["-date"]
 
     def __str__(self):

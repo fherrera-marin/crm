@@ -3,7 +3,7 @@
   <td>{{ client.company|default:"—" }}</td>
   <td>{{ client.email }}</td>
   <td>{{ client.phone|default:"—" }}</td>
-  <td>{% include "clients/_status_badge.html" %}</td>
+  <td>{% include "clients/_status_badge.html" with client=client %}</td>
   {% if user.is_manager %}
     <td>{{ client.assigned_to|default:"Sin asignar" }}</td>
   {% endif %}

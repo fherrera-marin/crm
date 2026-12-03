@@ -13,19 +13,19 @@ class Company(models.Model):
         EDUCATION = "EDUCATION", "Educación"
         OTHER = "OTHER", "Otro"
 
-    name = models.CharField("nombre", max_length=150, unique=True)
-    slug = models.SlugField("slug", max_length=170, unique=True, blank=True)
-    sector = models.CharField("sector", max_length=20, choices=Sector.choices, default=Sector.OTHER)
-    website = models.URLField("web", blank=True)
-    phone = models.CharField("teléfono", max_length=20, blank=True)
-    city = models.CharField("ciudad", max_length=100, blank=True)
-    notes = models.TextField("notas", blank=True)
-    created_at = models.DateTimeField("creada", auto_now_add=True)
-    updated_at = models.DateTimeField("actualizada", auto_now=True)
+    name = models.CharField("Nombre", max_length=150, unique=True)
+    slug = models.SlugField("Slug", max_length=170, unique=True, blank=True)
+    sector = models.CharField("Sector", max_length=20, choices=Sector.choices, default=Sector.OTHER)
+    website = models.URLField("Web", blank=True)
+    phone = models.CharField("Teléfono", max_length=20, blank=True)
+    city = models.CharField("Ciudad", max_length=100, blank=True)
+    notes = models.TextField("Notas", blank=True)
+    created_at = models.DateTimeField("Creada", auto_now_add=True)
+    updated_at = models.DateTimeField("Actualizada", auto_now=True)
 
     class Meta:
-        verbose_name = "empresa"
-        verbose_name_plural = "empresas"
+        verbose_name = "Empresa"
+        verbose_name_plural = "Empresas"
         ordering = ["name"]
 
     def __str__(self):
@@ -36,14 +36,11 @@ class Company(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = self._unique_slug()
+            slug_base = slugify(self.name)[:160] or "empresa"
+            slug = slug_base
+            for i in range(2, 1000):
+                if not Company.objects.filter(slug=slug).exists():
+                    break
+                slug = f"{slug_base}-{i}"
+            self.slug = slug
         super().save(*args, **kwargs)
-
-    def _unique_slug(self):
-        base = slugify(self.name) or "empresa"
-        slug = base
-        n = 2
-        while Company.objects.filter(slug=slug).exclude(pk=self.pk).exists():
-            slug = f"{base}-{n}"
-            n += 1
-        return slug

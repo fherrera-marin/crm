@@ -7,12 +7,12 @@ class User(AbstractUser):
         SALES = "SALES", "Comercial"
         MANAGER = "MANAGER", "Responsable"
 
-    role = models.CharField("rol", max_length=10, choices=Role.choices, default=Role.SALES)
-    phone = models.CharField("teléfono", max_length=20, blank=True)
+    role = models.CharField("Rol", max_length=10, choices=Role.choices, default=Role.SALES)
+    phone = models.CharField("Teléfono", max_length=20, blank=True)
 
     class Meta:
-        verbose_name = "usuario"
-        verbose_name_plural = "usuarios"
+        verbose_name = "Usuario"
+        verbose_name_plural = "Usuarios"
         ordering = ["username"]
 
     @property

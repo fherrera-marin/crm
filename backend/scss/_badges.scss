@@ -5,12 +5,16 @@ $status-colors: (
   "lost": #dc3545,
 );
 
-@each $status, $color in $status-colors {
-  .status-#{$status} {
-    background-color: $color;
-  }
-}
+.status-badge {
+  color: #fff;
 
-.status-lead {
-  color: #000;
+  @each $status, $color in $status-colors {
+    &--#{$status} {
+      background-color: $color;
+    }
+  }
+
+  &--lead {
+    color: #000;
+  }
 }

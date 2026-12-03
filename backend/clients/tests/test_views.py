@@ -39,19 +39,19 @@ class ClientViewTests(TestCase):
     def test_sales_list_shows_only_own_clients(self):
         self.client.force_login(self.ana)
         response = self.client.get(reverse("clients:list"))
-        self.assertQuerySetEqual(response.context["client_list"], [self.own])
+        self.assertQuerySetEqual(response.context["clients"], [self.own])
 
     def test_list_filters_by_status_and_ignores_invalid_values(self):
         self.client.force_login(self.manager)
         response = self.client.get(reverse("clients:list"), {"status": "ACTIVE"})
-        self.assertQuerySetEqual(response.context["client_list"], [self.other])
+        self.assertQuerySetEqual(response.context["clients"], [self.other])
         response = self.client.get(reverse("clients:list"), {"status": "XXX", "company": "abc", "assigned_to": "1;drop"})
-        self.assertEqual(len(response.context["client_list"]), 2)
+        self.assertEqual(len(response.context["clients"]), 2)
 
     def test_sales_cannot_filter_by_assigned_to(self):
         self.client.force_login(self.ana)
         response = self.client.get(reverse("clients:list"), {"assigned_to": self.luis.pk})
-        self.assertQuerySetEqual(response.context["client_list"], [self.own])
+        self.assertQuerySetEqual(response.context["clients"], [self.own])
 
     def test_only_manager_can_delete(self):
         self.client.force_login(self.ana)

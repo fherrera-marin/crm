@@ -1,13 +1,13 @@
 {% extends "layout.html" %}
 
-{% block title %}Eliminar cliente{% endblock %}
+{% block head_title %}Eliminar cliente{% endblock head_title %}
 
-{% block content %}
+{% block page_content %}
   <h1 class="h3">Eliminar cliente</h1>
-  <p>¿Seguro que quieres eliminar a <strong>{{ object.full_name }}</strong>? También se borrarán sus interacciones.</p>
+  <p>¿Seguro que quieres eliminar a <strong>{{ client.full_name }}</strong>? También se borrarán sus interacciones.</p>
   <form method="post">
     {% csrf_token %}
     <button type="submit" class="btn btn-danger">Eliminar</button>
-    <a href="{{ object.get_absolute_url }}" class="btn btn-link">Cancelar</a>
+    <a href="{{ client.get_absolute_url }}" class="btn btn-link">Cancelar</a>
   </form>
-{% endblock %}
+{% endblock page_content %}

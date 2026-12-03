@@ -7,22 +7,21 @@
   text-decoration: none;
 }
 
-.status-lead {
+.status-badge {
+  color: #fff;
+}
+.status-badge--lead {
   background-color: #0dcaf0;
 }
-
-.status-active {
+.status-badge--active {
   background-color: #198754;
 }
-
-.status-inactive {
+.status-badge--inactive {
   background-color: #6c757d;
 }
-
-.status-lost {
+.status-badge--lost {
   background-color: #dc3545;
 }
-
-.status-lead {
+.status-badge--lead {
   color: #000;
 }
