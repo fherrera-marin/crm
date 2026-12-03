@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% load crispy_forms_tags %}
+
+{% block head_title %}{% if company %}Editar empresa{% else %}Nueva empresa{% endif %}{% endblock head_title %}
+
+{% block page_content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h1 class="h3 mb-3">{% if company %}Editar {{ company.name }}{% else %}Nueva empresa{% endif %}</h1>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="{% if company %}{{ company.get_absolute_url }}{% else %}{% url 'companies:list' %}{% endif %}" class="btn btn-link">Cancelar</a>
+      </form>
+    </div>
+  </div>
+{% endblock page_content %}

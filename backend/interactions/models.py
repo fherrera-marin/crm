@@ -3,6 +3,14 @@ from django.db import models
 from django.utils import timezone
 
 
+class InteractionQuerySet(models.QuerySet):
+    def editable_by(self, user):
+        """Un responsable edita cualquier interacción; un comercial, solo las suyas en sus clientes."""
+        if user.is_manager:
+            return self.all()
+        return self.filter(user=user, client__assigned_to=user)
+
+
 class Interaction(models.Model):
     class Kind(models.TextChoices):
         CALL = "CALL", "Llamada"
@@ -30,6 +38,8 @@ class Interaction(models.Model):
     notes = models.TextField("Notas", blank=True)
     next_action_date = models.DateField("Próximo seguimiento", null=True, blank=True)
     created_at = models.DateTimeField("Creada", auto_now_add=True)
+
+    objects = InteractionQuerySet.as_manager()
 
     class Meta:
         verbose_name = "Interacción"

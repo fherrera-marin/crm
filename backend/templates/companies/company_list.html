@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block head_title %}Empresas{% endblock head_title %}
+
+{% block page_content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Empresas ({{ paginator.count }})</h1>
+    <a href="{% url 'companies:create' %}" class="btn btn-primary">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> Nueva empresa
+    </a>
+  </div>
+
+  {% if companies %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Sector</th>
+            <th scope="col">Ciudad</th>
+            <th scope="col" class="text-end">Clientes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for company in companies %}
+            <tr>
+              <td><a href="{{ company.get_absolute_url }}">{{ company.name }}</a></td>
+              <td>{{ company.get_sector_display }}</td>
+              <td>{{ company.city|default:"—" }}</td>
+              <td class="text-end">{{ company.num_clients }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "_pagination.html" %}
+  {% else %}
+    <p class="text-muted">Todavía no hay empresas.</p>
+  {% endif %}
+{% endblock page_content %}

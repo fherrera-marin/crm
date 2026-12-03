@@ -39,7 +39,8 @@ class Company(models.Model):
             slug_base = slugify(self.name)[:160] or "empresa"
             slug = slug_base
             for i in range(2, 1000):
-                if not Company.objects.filter(slug=slug).exists():
+                # "new" está reservado para la URL de crear empresa.
+                if slug != "new" and not Company.objects.filter(slug=slug).exists():
                     break
                 slug = f"{slug_base}-{i}"
             self.slug = slug

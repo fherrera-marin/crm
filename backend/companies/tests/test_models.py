@@ -18,3 +18,7 @@ class CompanyModelTests(TestCase):
         third = Company.objects.create(name="Acme?")
         self.assertEqual(second.slug, "acme-2")
         self.assertEqual(third.slug, "acme-3")
+
+    def test_slug_never_collides_with_create_url(self):
+        company = Company.objects.create(name="New")
+        self.assertEqual(company.slug, "new-2")

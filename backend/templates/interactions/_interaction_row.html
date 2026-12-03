@@ -1,0 +1,30 @@
+<li class="list-group-item interaction-item{% if interaction.is_overdue %} interaction-item--overdue{% endif %}">
+  <div class="d-flex justify-content-between align-items-start gap-2">
+    <div>
+      <span class="badge text-bg-light border">{{ interaction.get_kind_display }}</span>
+      <strong>{{ interaction.subject }}</strong>
+      <div class="small text-muted">
+        {{ interaction.date|date:"d/m/Y H:i" }} · {{ interaction.user|default:"Usuario eliminado" }}
+      </div>
+    </div>
+    {% if user.is_manager or interaction.user_id == user.pk %}
+      <div class="text-nowrap">
+        <a href="{% url 'interactions:update' interaction.pk %}" class="btn btn-sm btn-outline-secondary" aria-label="Editar interacción «{{ interaction.subject }}»">
+          <i class="bi bi-pencil" aria-hidden="true"></i>
+        </a>
+        <a href="{% url 'interactions:delete' interaction.pk %}" class="btn btn-sm btn-outline-danger" aria-label="Eliminar interacción «{{ interaction.subject }}»">
+          <i class="bi bi-trash" aria-hidden="true"></i>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+  {% if interaction.notes %}
+    <p class="mb-1 mt-2">{{ interaction.notes|linebreaksbr }}</p>
+  {% endif %}
+  {% if interaction.next_action_date %}
+    <div class="small">
+      Próximo seguimiento: {{ interaction.next_action_date|date:"d/m/Y" }}
+      {% if interaction.is_overdue %}<span class="badge text-bg-warning">Vencido</span>{% endif %}
+    </div>
+  {% endif %}
+</li>

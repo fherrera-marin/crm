@@ -6,6 +6,7 @@ from django.views.generic import CreateView, DeleteView, DetailView, ListView, U
 
 from accounts.mixins import ManagerRequiredMixin
 from companies.models import Company
+from interactions.forms import InteractionForm
 
 from .forms import ClientForm
 from .models import Client
@@ -49,6 +50,12 @@ class ClientDetailView(LoginRequiredMixin, DetailView):
 
     def get_queryset(self):
         return Client.objects.visible_for(self.request.user).select_related("company", "assigned_to")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["interactions"] = self.object.interactions.select_related("user")
+        context["interaction_form"] = InteractionForm()
+        return context
 
 
 class ClientFormMixin:

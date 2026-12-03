@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+
+{% block head_title %}{{ company.name }}{% endblock head_title %}
+
+{% block page_content %}
+  <nav aria-label="Ruta de navegación">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'companies:list' %}">Empresas</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ company.name }}</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">{{ company.name }}</h1>
+    <div>
+      <a href="{% url 'companies:update' company.slug %}" class="btn btn-outline-primary">Editar</a>
+      {% if user.is_manager %}
+        <a href="{% url 'companies:delete' company.slug %}" class="btn btn-outline-danger">Eliminar</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <dl class="row mb-0">
+        <dt class="col-sm-3">Sector</dt>
+        <dd class="col-sm-9">{{ company.get_sector_display }}</dd>
+        <dt class="col-sm-3">Web</dt>
+        <dd class="col-sm-9">{% if company.website %}<a href="{{ company.website }}" rel="noopener" target="_blank">{{ company.website }}</a>{% else %}—{% endif %}</dd>
+        <dt class="col-sm-3">Teléfono</dt>
+        <dd class="col-sm-9">{{ company.phone|default:"—" }}</dd>
+        <dt class="col-sm-3">Ciudad</dt>
+        <dd class="col-sm-9">{{ company.city|default:"—" }}</dd>
+        <dt class="col-sm-3">Notas</dt>
+        <dd class="col-sm-9">{{ company.notes|default:"—"|linebreaksbr }}</dd>
+      </dl>
+    </div>
+  </div>
+
+  <h2 class="h4">Clientes ({{ clients|length }})</h2>
+  {% if clients %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Empresa</th>
+            <th scope="col">Email</th>
+            <th scope="col">Teléfono</th>
+            <th scope="col">Estado</th>
+            {% if user.is_manager %}<th scope="col">Comercial</th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for client in clients %}
+            {% include "clients/_client_row.html" with client=client %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-muted">No hay clientes de esta empresa que puedas ver.</p>
+  {% endif %}
+{% endblock page_content %}
