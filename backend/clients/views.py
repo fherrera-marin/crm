@@ -21,6 +21,8 @@ class ClientListView(LoginRequiredMixin, ListView):
         user = self.request.user
         queryset = Client.objects.visible_for(user).select_related("company", "assigned_to")
 
+        queryset = queryset.search(self.request.GET.get("q", ""))
+
         status = self.request.GET.get("status", "")
         if status in Client.Status.values:
             queryset = queryset.filter(status=status)
@@ -37,6 +39,7 @@ class ClientListView(LoginRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        context["query"] = self.request.GET.get("q", "").strip()
         context["status_choices"] = Client.Status.choices
         context["companies"] = Company.objects.only("name")
         if self.request.user.is_manager:

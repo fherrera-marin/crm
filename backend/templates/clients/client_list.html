@@ -4,13 +4,16 @@
 
 {% block page_content %}
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h1 class="h3 mb-0">Clientes ({{ paginator.count }})</h1>
+    <h1 class="h3 mb-0">
+      {% if query %}Resultados para «{{ query }}» ({{ paginator.count }}){% else %}Clientes ({{ paginator.count }}){% endif %}
+    </h1>
     <a href="{% url 'clients:create' %}" class="btn btn-primary">
       <i class="bi bi-plus-lg" aria-hidden="true"></i> Nuevo cliente
     </a>
   </div>
 
   <form method="get" class="row g-2 align-items-end mb-3">
+    {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
     <div class="col-sm-6 col-lg-3">
       <label for="filter-status" class="form-label small">Estado</label>
       <select name="status" id="filter-status" class="form-select form-select-sm">
@@ -67,6 +70,11 @@
       </table>
     </div>
     {% include "_pagination.html" %}
+  {% elif query %}
+    <p class="text-muted">
+      No hay clientes que coincidan con «{{ query }}».
+      <a href="{% url 'clients:list' %}">Ver todos los clientes</a>
+    </p>
   {% else %}
     <p class="text-muted">No hay clientes que mostrar.</p>
   {% endif %}

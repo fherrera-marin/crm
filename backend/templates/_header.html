@@ -20,6 +20,9 @@
               </li>
             </ul>
           {% endwith %}
+          <form class="d-flex me-lg-3 my-2 my-lg-0" method="get" action="{% url 'clients:list' %}" role="search">
+            <input class="form-control form-control-sm" type="search" name="q" value="{{ request.GET.q }}" placeholder="Buscar clientes" aria-label="Buscar clientes por nombre, email o empresa">
+          </form>
           <ul class="navbar-nav">
             <li class="nav-item dropdown">
               <button class="nav-link dropdown-toggle btn btn-link" type="button" data-bs-toggle="dropdown" aria-expanded="false">
