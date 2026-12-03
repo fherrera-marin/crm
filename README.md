@@ -65,6 +65,7 @@ Tests: `python manage.py test` desde `backend/`.
 | `CSRF_TRUSTED_ORIGINS` | El mismo dominio con `https://` |
 | `DATABASE_URL` | La URL **interna** de la base de datos de Render |
 | `PYTHON_VERSION` | `3.12.3` |
+| `DEMO_MODE` | `True`, para que quien abra el enlace entre directamente como responsable |
 
 4. Crear el superusuario y los datos de prueba desde el ordenador local, contra la URL **externa** de la base de datos y solo para ese comando:
 
@@ -79,7 +80,7 @@ Las URLs de la base de datos llevan la contraseña: no se comparten ni se suben 
 
 ## Usuarios de prueba
 
-Los crea `python manage.py seed`.
+Los crea `python manage.py seed`. En la versión desplegada (`DEMO_MODE=True`) se entra directamente como `lmendez`; para probar otro usuario, cerrar sesión y entrar con sus datos.
 
 | Usuario | Rol | Contraseña |
 |---|---|---|

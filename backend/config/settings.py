@@ -7,6 +7,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 env = environ.Env(
     DEBUG=(bool, False),
+    DEMO_MODE=(bool, False),
     ALLOWED_HOSTS=(list, []),
     CSRF_TRUSTED_ORIGINS=(list, []),
 )
@@ -44,6 +45,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "accounts.custom_middleware.DemoLoginMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -112,6 +114,10 @@ LOGOUT_REDIRECT_URL = "accounts:login"
 MESSAGE_TAGS = {
     messages.ERROR: "danger",
 }
+
+# Modo demostración para el despliegue: quien entra sin sesión queda logueado como este usuario.
+DEMO_MODE = env("DEMO_MODE")
+DEMO_USERNAME = env("DEMO_USERNAME", default="lmendez")
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
