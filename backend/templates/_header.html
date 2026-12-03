@@ -1,0 +1,42 @@
+<header>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="{% url 'dashboard:index' %}">CRM</a>
+      {% if user.is_authenticated %}
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mostrar menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="main-nav">
+          {% with section=request.resolver_match.app_name %}
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a class="nav-link{% if section == 'dashboard' %} active{% endif %}" href="{% url 'dashboard:index' %}"{% if section == 'dashboard' %} aria-current="page"{% endif %}>Inicio</a>
+              </li>
+            </ul>
+          {% endwith %}
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle btn btn-link" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle" aria-hidden="true"></i>
+                {{ user.get_full_name|default:user.username }}
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><span class="dropdown-item-text small text-muted">{% if user.is_superuser %}Administrador{% else %}{{ user.get_role_display }}{% endif %}</span></li>
+                {% if user.is_manager and user.is_staff %}
+                  <li><a class="dropdown-item" href="{% url 'admin:index' %}">Administración</a></li>
+                {% endif %}
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                  <form method="post" action="{% url 'accounts:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="dropdown-item">Cerrar sesión</button>
+                  </form>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+  </nav>
+</header>

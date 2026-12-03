@@ -1,0 +1,7 @@
+{% extends "layout.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+  <h1 class="h3">Hola, {{ user.first_name|default:user.username }}</h1>
+{% endblock %}

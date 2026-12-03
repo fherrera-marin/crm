@@ -1,0 +1,10 @@
+{
+  "name": "crm",
+  "private": true,
+  "scripts": {
+    "sass": "sass backend/scss/main.scss backend/static/css/styles.css --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.93.0"
+  }
+}

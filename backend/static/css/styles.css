@@ -1,0 +1,8 @@
+.site-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+}
+
+.navbar .dropdown-toggle.btn-link {
+  text-decoration: none;
+}
