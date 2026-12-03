@@ -1,3 +1,11 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Company
+
+
+@admin.register(Company)
+class CompanyAdmin(admin.ModelAdmin):
+    list_display = ["name", "sector", "city", "phone"]
+    list_filter = ["sector", "city"]
+    search_fields = ["name", "city"]
+    prepopulated_fields = {"slug": ["name"]}
