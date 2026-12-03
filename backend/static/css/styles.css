@@ -1,14 +1,10 @@
-.site-footer {
-  background-color: #f8f9fa;
-  border-top: 1px solid #dee2e6;
-}
-
 .navbar .dropdown-toggle.btn-link {
   text-decoration: none;
 }
 
-.interaction-item--overdue {
-  background-color: #fff3cd;
+.site-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
 }
 
 .status-badge {
@@ -42,5 +38,9 @@
   margin-bottom: 0;
 }
 .stat-card--warning {
+  background-color: #fff3cd;
+}
+
+.interaction-item--overdue {
   background-color: #fff3cd;
 }

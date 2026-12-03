@@ -1,0 +1,5 @@
+@use "../abstracts" as *;
+
+.interaction-item--overdue {
+  background-color: $color-overdue;
+}

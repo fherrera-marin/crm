@@ -38,11 +38,12 @@ python manage.py seed         # datos de prueba
 python manage.py runserver
 ```
 
-Para recompilar los estilos tras cambiar `backend/scss/`:
+Para recompilar los estilos tras cambiar `backend/static/scss/`:
 
 ```bash
 npm install
-npm run sass
+npm run sass          # compila una vez
+npm run sass:watch    # recompila al guardar
 ```
 
 Tests: `python manage.py test` desde `backend/`.

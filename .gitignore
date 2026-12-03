@@ -1,12 +1,20 @@
-.env
+# Python
 .venv/
-venv/
 __pycache__/
 *.pyc
-node_modules/
-staticfiles/
-media/
+
+# Secretos y datos locales
+.env
 *.sqlite3
+media/
+staticfiles/
+
+# Node
+node_modules/
+
+# Editores
 .vscode/
 .idea/
+
+# Windows / WSL
 *:Zone.Identifier

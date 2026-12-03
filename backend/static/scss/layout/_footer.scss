@@ -1,0 +1,6 @@
+@use "../abstracts" as *;
+
+.site-footer {
+  background-color: $color-bg-subtle;
+  border-top: 1px solid $color-border;
+}

@@ -1,4 +1,4 @@
-{% extends "layout.html" %}
+{% extends "core/layout/layout.html" %}
 
 {% block head_title %}{{ company.name }}{% endblock head_title %}
 
@@ -53,7 +53,7 @@
         </thead>
         <tbody>
           {% for client in clients %}
-            {% include "clients/_client_row.html" with client=client %}
+            {% include "_includes/_client_row.html" with client=client %}
           {% endfor %}
         </tbody>
       </table>

@@ -2,7 +2,8 @@
   "name": "crm",
   "private": true,
   "scripts": {
-    "sass": "sass backend/scss/main.scss backend/static/css/styles.css --no-source-map"
+    "sass": "sass --no-source-map backend/static/scss/styles.scss:backend/static/css/styles.css",
+    "sass:watch": "sass --watch --no-source-map backend/static/scss/styles.scss:backend/static/css/styles.css"
   },
   "devDependencies": {
     "sass": "^1.93.0"

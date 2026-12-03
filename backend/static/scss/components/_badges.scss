@@ -1,9 +1,4 @@
-$status-colors: (
-  "lead": #0dcaf0,
-  "active": #198754,
-  "inactive": #6c757d,
-  "lost": #dc3545,
-);
+@use "../abstracts" as *;
 
 .status-badge {
   color: #fff;

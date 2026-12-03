@@ -1,4 +1,4 @@
-// Mismos colores que los estados en scss/_badges.scss.
+// Mismos colores que $status-colors en static/scss/abstracts/_variables.scss.
 const STATUS_COLORS = ["#0dcaf0", "#198754", "#6c757d", "#dc3545"];
 
 let statusData = JSON.parse(document.getElementById("status-data").textContent);

@@ -1,4 +1,4 @@
-{% extends "layout.html" %}
+{% extends "core/layout/layout.html" %}
 
 {% block head_title %}Empresas{% endblock head_title %}
 
@@ -33,7 +33,7 @@
         </tbody>
       </table>
     </div>
-    {% include "_pagination.html" %}
+    {% include "_includes/_pagination.html" %}
   {% else %}
     <p class="text-muted">Todavía no hay empresas.</p>
   {% endif %}

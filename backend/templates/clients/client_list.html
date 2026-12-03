@@ -1,4 +1,4 @@
-{% extends "layout.html" %}
+{% extends "core/layout/layout.html" %}
 
 {% block head_title %}Clientes{% endblock head_title %}
 
@@ -72,12 +72,12 @@
         </thead>
         <tbody>
           {% for client in clients %}
-            {% include "clients/_client_row.html" with client=client %}
+            {% include "_includes/_client_row.html" with client=client %}
           {% endfor %}
         </tbody>
       </table>
     </div>
-    {% include "_pagination.html" %}
+    {% include "_includes/_pagination.html" %}
   {% elif query %}
     <p class="text-muted">
       No hay clientes que coincidan con «{{ query }}».

@@ -1,11 +1,11 @@
-@use "variables" as *;
+@use "../abstracts" as *;
 
 .stat-card {
   &__label {
     font-size: 0.875rem;
     font-weight: 600;
     text-transform: uppercase;
-    color: #6c757d;
+    color: $color-muted;
   }
 
   &__value {
@@ -15,6 +15,6 @@
   }
 
   &--warning {
-    background-color: $overdue-bg;
+    background-color: $color-overdue;
   }
 }
