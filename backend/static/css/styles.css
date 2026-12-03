@@ -6,3 +6,23 @@
 .navbar .dropdown-toggle.btn-link {
   text-decoration: none;
 }
+
+.status-lead {
+  background-color: #0dcaf0;
+}
+
+.status-active {
+  background-color: #198754;
+}
+
+.status-inactive {
+  background-color: #6c757d;
+}
+
+.status-lost {
+  background-color: #dc3545;
+}
+
+.status-lead {
+  color: #000;
+}

@@ -1,0 +1,16 @@
+$status-colors: (
+  "lead": #0dcaf0,
+  "active": #198754,
+  "inactive": #6c757d,
+  "lost": #dc3545,
+);
+
+@each $status, $color in $status-colors {
+  .status-#{$status} {
+    background-color: $color;
+  }
+}
+
+.status-lead {
+  color: #000;
+}

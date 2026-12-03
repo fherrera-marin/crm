@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+
+{% block title %}Clientes{% endblock %}
+
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Clientes ({{ paginator.count }})</h1>
+    <a href="{% url 'clients:create' %}" class="btn btn-primary">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> Nuevo cliente
+    </a>
+  </div>
+
+  <form method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-sm-6 col-lg-3">
+      <label for="filter-status" class="form-label small">Estado</label>
+      <select name="status" id="filter-status" class="form-select form-select-sm">
+        <option value="">Todos</option>
+        {% for value, label in status_choices %}
+          <option value="{{ value }}"{% if request.GET.status == value %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <label for="filter-company" class="form-label small">Empresa</label>
+      <select name="company" id="filter-company" class="form-select form-select-sm">
+        <option value="">Todas</option>
+        {% for company in companies %}
+          <option value="{{ company.pk }}"{% if request.GET.company == company.pk|stringformat:"d" %} selected{% endif %}>{{ company.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    {% if user.is_manager %}
+      <div class="col-sm-6 col-lg-3">
+        <label for="filter-assigned" class="form-label small">Comercial</label>
+        <select name="assigned_to" id="filter-assigned" class="form-select form-select-sm">
+          <option value="">Todos</option>
+          {% for person in salespeople %}
+            <option value="{{ person.pk }}"{% if request.GET.assigned_to == person.pk|stringformat:"d" %} selected{% endif %}>{{ person.get_full_name|default:person.username }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endif %}
+    <div class="col-auto">
+      <button type="submit" class="btn btn-sm btn-outline-primary">Filtrar</button>
+      <a href="{% url 'clients:list' %}" class="btn btn-sm btn-link">Limpiar</a>
+    </div>
+  </form>
+
+  {% if client_list %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Empresa</th>
+            <th scope="col">Email</th>
+            <th scope="col">Teléfono</th>
+            <th scope="col">Estado</th>
+            {% if user.is_manager %}<th scope="col">Comercial</th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for client in client_list %}
+            {% include "clients/_client_row.html" %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "_pagination.html" %}
+  {% else %}
+    <p class="text-muted">No hay clientes que mostrar.</p>
+  {% endif %}
+{% endblock %}

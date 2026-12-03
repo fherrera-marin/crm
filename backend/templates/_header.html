@@ -12,6 +12,9 @@
               <li class="nav-item">
                 <a class="nav-link{% if section == 'dashboard' %} active{% endif %}" href="{% url 'dashboard:index' %}"{% if section == 'dashboard' %} aria-current="page"{% endif %}>Inicio</a>
               </li>
+              <li class="nav-item">
+                <a class="nav-link{% if section == 'clients' %} active{% endif %}" href="{% url 'clients:list' %}"{% if section == 'clients' %} aria-current="page"{% endif %}>Clientes</a>
+              </li>
             </ul>
           {% endwith %}
           <ul class="navbar-nav">

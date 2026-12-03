@@ -8,7 +8,7 @@ User = get_user_model()
 class AuthTests(TestCase):
     def setUp(self):
         self.sales = User.objects.create_user("sales", password="Prueba-1234", role=User.Role.SALES)
-        self.manager = User.objects.create_user("manager", password="Prueba-1234", role=User.Role.MANAGER, is_staff=True)
+        self.manager = User.objects.create_user("manager", role=User.Role.MANAGER, is_staff=True)
 
     def test_anonymous_is_redirected_to_login(self):
         response = self.client.get(reverse("dashboard:index"))

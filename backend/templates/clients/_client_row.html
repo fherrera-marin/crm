@@ -1,0 +1,10 @@
+<tr>
+  <td><a href="{{ client.get_absolute_url }}">{{ client.full_name }}</a></td>
+  <td>{{ client.company|default:"—" }}</td>
+  <td>{{ client.email }}</td>
+  <td>{{ client.phone|default:"—" }}</td>
+  <td>{% include "clients/_status_badge.html" %}</td>
+  {% if user.is_manager %}
+    <td>{{ client.assigned_to|default:"Sin asignar" }}</td>
+  {% endif %}
+</tr>
