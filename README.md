@@ -1,0 +1,59 @@
+# CRM básico
+
+Gestión de clientes para un equipo comercial, hecha con Django. Los comerciales llevan su cartera y registran sus interacciones (llamadas, correos, reuniones, notas); los responsables ven toda la cartera, reasignan clientes y consultan estadísticas.
+
+Proyecto 6 del máster Fullstack.
+
+**Enlace público:** pendiente del despliegue en Render.
+
+## Funcionalidades
+
+- CRUD de clientes, empresas e interacciones.
+- Cada cliente tiene un comercial asignado; un comercial solo ve sus clientes.
+- Buscador por nombre, email o empresa, combinable con filtros por estado, empresa y comercial.
+- Estadísticas con gráficas: clientes por estado e interacciones de los últimos 6 meses.
+- Exportación a CSV y Excel de lo que se está viendo en el listado.
+
+## Tecnologías
+
+Django 6, PostgreSQL, Bootstrap 5, SCSS, django-crispy-forms, Chart.js y openpyxl. En producción: Gunicorn y WhiteNoise en Render.
+
+## Ejecutar en local
+
+Requisitos: Python 3.12, Docker y Node (solo para recompilar los estilos).
+
+```bash
+cd backend
+cp .env.example .env          # y cambia SECRET_KEY y la contraseña de la base de datos
+cd ..
+docker compose up -d          # PostgreSQL en el puerto 5433
+
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py seed         # datos de prueba
+python manage.py runserver
+```
+
+Para recompilar los estilos tras cambiar `backend/scss/`:
+
+```bash
+npm install
+npm run sass
+```
+
+Tests: `python manage.py test` desde `backend/`.
+
+## Usuarios de prueba
+
+Los crea `python manage.py seed`.
+
+| Usuario | Rol | Contraseña |
+|---|---|---|
+| `lmendez` | Responsable (con acceso al admin para gestionar usuarios) | `Gestion-Crm-2026` |
+| `jruiz` | Comercial | `Ventas-Crm-2026` |
+| `acastro` | Comercial | `Ventas-Crm-2026` |
+| `pnavarro` | Comercial | `Ventas-Crm-2026` |
