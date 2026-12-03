@@ -47,6 +47,35 @@ npm run sass
 
 Tests: `python manage.py test` desde `backend/`.
 
+## Despliegue en Render
+
+1. Crear una base de datos **PostgreSQL** (plan Free, región Frankfurt).
+2. Crear un **Web Service** desde el repositorio de GitHub, en la misma región:
+   - Root Directory: `backend`
+   - Build Command: `./build.sh`
+   - Start Command: `gunicorn config.wsgi:application`
+3. Variables de entorno del Web Service:
+
+| Variable | Valor |
+|---|---|
+| `SECRET_KEY` | Una clave nueva, distinta de la local |
+| `DEBUG` | `False` |
+| `ALLOWED_HOSTS` | El dominio asignado, p. ej. `crm-xxxx.onrender.com` |
+| `CSRF_TRUSTED_ORIGINS` | El mismo dominio con `https://` |
+| `DATABASE_URL` | La URL **interna** de la base de datos de Render |
+| `PYTHON_VERSION` | `3.12.3` |
+
+4. Crear el superusuario y los datos de prueba desde el ordenador local, contra la URL **externa** de la base de datos y solo para ese comando:
+
+```bash
+DATABASE_URL="url-externa" python manage.py createsuperuser
+DATABASE_URL="url-externa" python manage.py seed
+```
+
+Las URLs de la base de datos llevan la contraseña: no se comparten ni se suben a Git.
+
+**Limitaciones del plan gratuito:** la web se duerme tras 15 minutos sin visitas y tarda alrededor de un minuto en despertar; la base de datos gratuita caduca a los 30 días; el disco es efímero.
+
 ## Usuarios de prueba
 
 Los crea `python manage.py seed`.
